@@ -1,0 +1,120 @@
+/* Tema hacker: fondo oscuro, acentos verdes, tipografía terminal-like */
+
+html {
+    font-size: 18px;
+}
+
+body {
+    background-color: #000;
+    color: #0f0; /* Verde hacker clásico */
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'VT323', monospace; /* Tipografía monoespaciada para feel de código */
+    overflow: hidden;
+    position: relative;
+}
+
+/* Fondo sutil con código binario para inmersión */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><text y="20" dx="5" dy="20" font-size="12" fill="%230f0" opacity="0.1">0101010101010101010101010101010101010101010101010101010101010101</text></svg>') repeat;
+    z-index: -1;
+}
+
+.container {
+    margin-top: 50px; /* Ajuste para centrar verticalmente */
+    max-width: 800px;
+    padding: 20px;
+    border: 1px solid #0f0;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 10px #0f0;
+}
+
+#title {
+    font-size: 4em; /* Reduje un poco para mejor escalabilidad */
+    text-shadow: 0 0 5px #0f0;
+}
+
+#subTitle {
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+label {
+    color: #0f0;
+}
+
+input[type="number"],
+input[type="text"] {
+    background-color: #111;
+    color: #0f0;
+    border: 1px solid #0f0;
+    padding: 5px;
+    font-family: 'VT323', monospace;
+    font-size: 1.2em;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 5px #0f0;
+}
+
+.btn-generate {
+    background-color: #0f0;
+    color: #000;
+    border: none;
+    transition: all 0.3s;
+}
+
+.btn-generate:hover {
+    background-color: #00ff00;
+    box-shadow: 0 0 10px #0f0;
+}
+
+.output-container {
+    margin-top: 20px;
+}
+
+#passwordOutput {
+    width: 70%;
+    margin-right: 10px;
+}
+
+.btn-copy {
+    background-color: #333;
+    color: #0f0;
+    border: 1px solid #0f0;
+    transition: all 0.3s;
+}
+
+.btn-copy:hover {
+    background-color: #0f0;
+    color: #000;
+}
+
+footer p {
+    font-size: 0.8em;
+    color: #aaa;
+    margin-top: 20px;
+}
+
+/* Media queries para responsividad */
+@media (max-width: 768px) {
+    #title {
+        font-size: 3em;
+    }
+    #subTitle {
+        font-size: 1.5em;
+    }
+    .container {
+        margin: 20px;
+    }
+}

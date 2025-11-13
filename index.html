@@ -5,77 +5,65 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generador de Contraseñas</title>
+    <title>Generador de Contraseñas Seguras</title>
 
-    <!-- BOOTSTRAP -->
+    <!-- BOOTSTRAP (mantengo lo que tenías, pero podrías optimizarlo si no lo usas todo) -->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-    <!-- FONTS -->
+
+    <!-- FONTS (cambié a una monoespaciada para el tema hacker) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comforter&display=swap" rel="stylesheet"> 
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 
-    <style>
-        html {
-            font-size: 18px;
-        }
-        body {
-            background: rgb(36,0,30);
-            background: linear-gradient(90deg, rgba(36,0,30,1) 0%, rgba(121,9,120,1) 35%, rgba(136,34,218,1) 82%, rgba(136,0,255,1) 100%);
-            color:white;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .fontLoca {
-            font-family: 'Comforter', cursive;
-        }
-        #title {
-            font-size: 8em;
-            color: white;
-        }
-        #subTitle {
-            color: white;
-            font-size: 4em;
-        }
-        .container {
-            margin-top: 50px; /* Ajusta este valor según sea necesario */
-        }
-    </style>   
+    <!-- Tu CSS separada -->
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <div class="row">
             <div class="col-12 text-center">
-                <h1 class="fontLoca" id="title">Bienvenido!</h1>
-                <h3 class="fontLoca" id="subTitle">Genere su clave aca abajo</h3>
+                <h1 id="title">Bienvenido, Hacker!</h1>
+                <h3 id="subTitle">Genera contraseñas fuertes en segundos</h3>
             </div>
         </div>
         <div class="row">
-            <div class="col-6 offset-3"> 
-                <div class="row align-items-center">
+            <div class="col-md-6 offset-md-3 col-12"> 
+                <div class="form-group row align-items-center">
                     <div class="col-6 p-0">
-                        <label for="cantidadCaracteres">Largo Contraseña</label>
+                        <label for="cantidadCaracteres">Largo de la Contraseña</label>
                     </div>
                     <div class="col-3 pr-0">
-                        <input type="number" id="cantidadCaracteres" name="cantidadCaracteres" min="4" max="16" class="w-100" autocomplete="off">
+                        <input type="number" id="cantidadCaracteres" name="cantidadCaracteres" min="4" max="16" class="w-100" autocomplete="off" required>
                     </div>
                     <div class="col-3 pl-1">
-                        <a href="#" class="btn btn-primary text-center" onclick="generarContraseña()">Generar</a>
+                        <button class="btn btn-generate" onclick="generarContraseña()">Generar</button>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-12">
-                        Contraseña: <input id="passwordOutput" readonly autocomplete="off"></input>
+                    <div class="col-12 output-container">
+                        <label>Contraseña generada:</label>
+                        <input id="passwordOutput" readonly autocomplete="off">
+                        <button class="btn btn-copy" onclick="copyToClipboard()">Copiar</button>
                     </div>
                 </div>
             </div>
         </div>
+        <footer class="text-center mt-4">
+            <p>Tip: Usa contraseñas de al menos 12 caracteres con mayúsculas, números y símbolos para máxima seguridad.</p>
+        </footer>
     </div> 
     <script src="index.js"></script>
+    <!-- Script simple para copiar (agregado para UX) -->
+    <script>
+        function copyToClipboard() {
+            const output = document.getElementById('passwordOutput');
+            output.select();
+            document.execCommand('copy');
+            alert('Contraseña copiada al portapapeles!');
+        }
+    </script>
 </body>
 </html>
